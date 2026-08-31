@@ -1,35 +1,37 @@
 /* Layout and General Styles */
 .container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #000000 100%);
-  color: white;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  position: relative;
+  z-index: 1;
 }
 
 .header {
-  background-color: #000000;
+  background: rgba(8, 8, 16, 0.92);
   height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 2rem;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
 }
 
 .chromaticTitle {
-  font-family: var(--font-nova-square), sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: bold;
-  text-shadow: 
-    3px 3px 1px rgba(0, 13, 255, 1),
-    -3px -3px 1px rgba(255, 0, 0, 1);
-  letter-spacing: 0.1em;
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 20px rgba(0, 255, 247, 0.35),
+    2px 2px 0 rgba(255, 0, 200, 0.5);
+  letter-spacing: 0.08em;
 }
 
-.mainSection{
-  padding:0 1rem;
+.mainSection {
+  padding: 0 1rem;
 }
 
 .homeSection {
@@ -43,15 +45,13 @@
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
   font-size: 3rem;
-  font-weight: bold;
+  font-weight: 700;
   text-align: center;
   margin-bottom: 2rem;
-  background: linear-gradient(135deg, #ffffff, #e2e8f0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  color: var(--color-text);
+  text-shadow: 0 0 24px rgba(0, 255, 247, 0.2);
 }
 
 .gridContainer {
@@ -59,76 +59,31 @@
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem;
   margin-bottom: 4rem;
-  position: relative;
-  z-index: 1;
-  isolation: isolate;
 }
 
 .flexContainer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 1rem;
-  padding: 0 2rem;
+  justify-content: center;
   margin-bottom: 4rem;
 }
 
 .socialSection {
-  text-align: center;
-  padding-bottom: 4rem;
+  margin-bottom: 4rem;
 }
 
 .socialContainer {
   display: flex;
-  justify-content: center;
   gap: 1.5rem;
-  margin-top: 2rem;
+  justify-content: center;
 }
 
-/* Loading screen */
 .loadingScreen {
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #000000 100%);
-  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-/* Responsive design */
-@media (min-width: 1024px) {
-  .homeSection {
-    flex-direction: row;
-    align-items: center;
-  }
-  
-  .gridContainer {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .header {
-    padding: 0 1rem;
-    height: 70px;
-  }
-  
-  .chromaticTitle {
-    font-size: 1.25rem;
-  }
-  
-  .sectionTitle {
-    font-size: 2rem;
-  }
-  
-  .gridContainer {
-    grid-template-columns: 1fr;
-    padding: 0 1rem;
-  }
-  
-  .flexContainer {
-    padding: 0 1rem;
-  }
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
 }

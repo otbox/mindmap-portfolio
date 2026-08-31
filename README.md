@@ -1,38 +1,109 @@
-# Mind Map Portfolio Project 
+# Mind Map Portfolio
 
-This is a easily way to create paths and connections between projects and tech, other things...  
+Portfólio pessoal com visualização em mind map — projetos organizados por categorias/tags, com expansão por proximidade ao navegar no grafo.
 
-## Getting Started
+## Stack
 
-First, run the development server:
+- Next.js 15 (App Router)
+- React Flow (`@xyflow/react`)
+- Prisma 6 + PostgreSQL (Supabase)
+- Tailwind CSS 4 + CSS Modules
+
+## Setup
+
+### 1. Supabase
+
+1. Crie um projeto em [supabase.com](https://supabase.com)
+2. Em **Settings → Database**, copie as connection strings:
+   - **Transaction pooler** (6543) → `DATABASE_URL`
+   - **Direct** (5432) → `DIRECT_URL`
+3. Copie `.env.example` para `.env` e preencha os valores
+
+### 2. Instalar e migrar
+
+```bash
+npm install
+npx prisma migrate deploy
+npm run db:seed
+```
+
+Para desenvolvimento local com `migrate dev`:
+
+```bash
+npx prisma migrate dev
+npm run db:seed
+```
+
+### 3. Rodar
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Landing: http://localhost:3000
+- Mind map: http://localhost:3000/portfolio
+- Admin: http://localhost:3000/admin (login em `/admin/login`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Registrar projetos automaticamente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Repos externos podem registrar projetos via API Key:
 
-## Learn More
+```bash
+curl -X POST http://localhost:3000/api/projects/register \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: $PROJECTS_API_KEY" \
+  -d '{
+    "title": "Meu Projeto",
+    "description": "Descrição do projeto",
+    "tags": ["web", "backend"],
+    "githubUrl": "https://github.com/otbox/meu-projeto",
+    "liveUrl": "https://meu-projeto.vercel.app",
+    "imageUrl": "https://example.com/preview.png"
+  }'
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Exemplo GitHub Action
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```yaml
+name: Register on Portfolio
+on:
+  push:
+    branches: [main]
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register project
+        run: |
+          curl -X POST "${{ secrets.PORTFOLIO_URL }}/api/projects/register" \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: ${{ secrets.PORTFOLIO_API_KEY }}" \
+            -d '{
+              "title": "Meu Projeto",
+              "description": "Auto-registrado no deploy",
+              "tags": ["web"],
+              "githubUrl": "https://github.com/${{ github.repository }}"
+            }'
+```
 
-## Deploy on Vercel
+## Variáveis de ambiente
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variável | Descrição |
+|----------|-----------|
+| `DATABASE_URL` | Pooler Supabase (runtime) |
+| `DIRECT_URL` | Conexão direta (migrations) |
+| `JWT_SECRET` | Secret para sessão admin |
+| `PROJECTS_API_KEY` | API Key para registro externo |
+| `ADMIN_EMAIL` | Email do admin |
+| `ADMIN_PASSWORD` | Senha do admin |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Script | Descrição |
+|--------|-----------|
+| `npm run dev` | Dev server |
+| `npm run build` | Generate Prisma + build |
+| `npm run db:migrate` | Rodar migrations |
+| `npm run db:seed` | Seed inicial |
+| `npm run db:push` | Push schema sem migration |

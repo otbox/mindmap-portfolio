@@ -1,5 +1,8 @@
-import CustomNode from "../Node";
+import CategoryNode from "../CategoryNode";
+import ProjectNode from "../ProjectNode";
 
 export const nodeTypes = {
-  custom: CustomNode, // link the type to your component
+  category: CategoryNode,
+  project: ProjectNode,
+  custom: ProjectNode,
 };

@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Nova_Square } from "next/font/google";
+import { Inter, Rajdhani, Share_Tech_Mono } from "next/font/google";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
-
-const novaSquare = Nova_Square({
-  variable: "--font-nova-square",
+/** Same stack as otbox.github.io/portfolio and Projetos/portfolio */
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: "400",  
-  display: "swap"
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const rajdhani = Rajdhani({
+  variable: "--font-rajdhani",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const shareTech = Share_Tech_Mono({
+  variable: "--font-share-tech",
   subsets: ["latin"],
+  weight: "400",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: 'Otávio Cruz - Portfólio',
-  description: 'Portfólio de desenvolvimento de Otávio Marques Cruz',
+  title: "</dev> Otávio Cruz",
+  description: "Portfólio de desenvolvimento de Otávio Marques Cruz",
 };
 
 export default function RootLayout({
@@ -31,16 +36,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" style={{ height: '100%', margin: 0, padding: 0 }}>
-      <body
-      style={{ 
-        height: '100%', 
-        margin: 0, 
-        padding: 0,
-        overflow: 'auto'}}
-        className={`${geistSans.variable} ${geistMono.variable} ${novaSquare.variable} antialiased`}
-      >
-        {children}
+    <html
+      lang="pt-BR"
+      data-theme="dark"
+      className={`${inter.variable} ${rajdhani.variable} ${shareTech.variable}`}
+    >
+      <body className="grid-bg antialiased">
+        <Nav />
+        <main id="page-container">{children}</main>
       </body>
     </html>
   );
